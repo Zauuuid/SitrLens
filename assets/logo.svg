@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SitrLens">
-  <rect width="128" height="128" rx="28" fill="#0f5c46"/>
-  <circle cx="58" cy="58" r="32" fill="none" stroke="#f4efe2" stroke-width="9"/>
-  <path d="M82 82l24 24" stroke="#f4efe2" stroke-width="11" stroke-linecap="round"/>
-  <path d="M42 62h32c-2 9-8 13-16 13s-14-4-16-13z" fill="#e6b450"/>
-  <path d="M51 53c-4-4 4-6 0-11M65 53c-4-4 4-6 0-11" fill="none" stroke="#e6b450" stroke-width="3.5" stroke-linecap="round"/>
-</svg>
