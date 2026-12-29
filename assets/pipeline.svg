@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 150" role="img" aria-label="Photo, then SigLIP2, then the SitrLens head, then the food table" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="900" height="150" rx="16" fill="#0f2a22"/>
+<rect x="24" y="35" width="186" height="80" rx="12" fill="#163a30" stroke="#2f7a62"/>
+<text x="117" y="71" text-anchor="middle" fill="#f4efe2" font-size="19" font-weight="600">Photo</text>
+<text x="117" y="96" text-anchor="middle" fill="#b9cfc5" font-size="13">any phone shot</text>
+<path d="M216 75h22m-7-7 7 7-7 7" fill="none" stroke="#e6b450" stroke-width="2.5"/>
+<rect x="246" y="35" width="186" height="80" rx="12" fill="#163a30" stroke="#2f7a62"/>
+<text x="339" y="71" text-anchor="middle" fill="#f4efe2" font-size="19" font-weight="600">SigLIP2</text>
+<text x="339" y="96" text-anchor="middle" fill="#b9cfc5" font-size="13">frozen image eye</text>
+<path d="M438 75h22m-7-7 7 7-7 7" fill="none" stroke="#e6b450" stroke-width="2.5"/>
+<rect x="468" y="35" width="186" height="80" rx="12" fill="#0f5c46" stroke="#2f7a62"/>
+<text x="561" y="71" text-anchor="middle" fill="#f4efe2" font-size="19" font-weight="600">SitrLens head</text>
+<text x="561" y="96" text-anchor="middle" fill="#b9cfc5" font-size="13">food? which dish?</text>
+<path d="M660 75h22m-7-7 7 7-7 7" fill="none" stroke="#e6b450" stroke-width="2.5"/>
+<rect x="690" y="35" width="186" height="80" rx="12" fill="#163a30" stroke="#2f7a62"/>
+<text x="783" y="71" text-anchor="middle" fill="#f4efe2" font-size="19" font-weight="600">foods.csv</text>
+<text x="783" y="96" text-anchor="middle" fill="#b9cfc5" font-size="13">allergen guess</text>
+</svg>

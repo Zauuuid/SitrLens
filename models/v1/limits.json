@@ -1,0 +1,6 @@
+{
+  "food_low": 0.5,
+  "food_high": 0.9,
+  "unsafe_review": 0.5,
+  "unsafe_reject": 0.95
+}

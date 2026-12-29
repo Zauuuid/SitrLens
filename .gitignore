@@ -1,0 +1,7 @@
+data/
+.venv/
+__pycache__/
+logs/
+models/*/mistakes/
+models/*/used_images.csv
+*.zip

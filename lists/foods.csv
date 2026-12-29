@@ -1,0 +1,131 @@
+key,name,group,contains,may_contain,sources,english,official_page,aliases
+kabsa,كبسة,سعودي وخليجي,,حليب+مكسرات,rf:kabsah,"kabsa, spiced orange long grain rice with roasted chicken or lamb, raisins and nuts on a large platter",216,
+jareesh,جريش,سعودي وخليجي,قمح+حليب,,rf:jarish,"jareesh, creamy white crushed wheat porridge topped with fried onions",16,
+mandi,مندي,سعودي وخليجي,,مكسرات,a101:Mandi,"mandi, yellow and white basmati rice with whole roasted chicken or lamb on top",,
+saleeg,سليق,سعودي وخليجي,حليب,,sa:السليق|rf:saliq,"saleeg, creamy white milky rice topped with roasted chicken",50,
+haneeth,حنيذ,سعودي وخليجي,,,sa:الحنيذ,"haneeth, slow roasted tender lamb meat served over rice",148,حنيد
+margoog,مرقوق,سعودي وخليجي,قمح+حليب,,sa:المرقوق|rf:marqouk,"margoog, stew of thin dough pieces with vegetables, squash and meat",18,مرقوقة
+harees,هريس,سعودي وخليجي,قمح,حليب,me:,"harees, smooth beige wheat and meat porridge with ghee on top",,
+hasawi_rice,رز حساوي,سعودي وخليجي,حليب,سمك+قشريات,sa:الأرز الحساوي,"hasawi rice, reddish brown rice with shrimp or meat",110,أرز حساوي
+madini_rice,رز مديني,سعودي وخليجي,حليب,مكسرات,sa:الأرز المديني,"madini rice, orange rice with carrots, chickpeas and meat",86,أرز مديني
+sayadieh,صيادية,سعودي وخليجي,حليب+سمك,مكسرات,sa:الصيادية,"sayadieh, brown spiced rice with fried fish on top",192,
+mughash,مغش,سعودي وخليجي,,,sa:المغش,"mughash, meat and okra vegetable stew in a black stone pot",276,
+maliheyya,مليحية,سعودي وخليجي,قمح+حليب+مكسرات,,sa:المليحية,"maliheyya, rice with lamb meat and yogurt sauce",232,
+bukayla,بكيلة,سعودي وخليجي,قمح,حليب,sa:البكيلة,"bukayla, dark brown date and flour sweet dough",240,
+raqash,رقش,سعودي وخليجي,قمح,حليب,sa:الرقش,"raqash, torn thin flatbread soaked in broth with meat in a stone bowl",190,
+kubaiba_hail,كبيبة حائل,سعودي وخليجي,,,sa:كبيبة حائل,"stuffed grape leaves filled with rice, Hail style kubaiba",166,كبيبة|كبيبا
+kleija,كليجا,سعودي وخليجي,قمح,حليب+بيض+سمسم,sa:الكليجا|rf:kalija,"kleija, round Saudi date filled cookies with stamped pattern",138,كليجة
+khubz_muqnah,خبز المقناة,سعودي وخليجي,قمح,,sa:خبز المقناة,rustic round thick traditional baked flatbread loaf,198,خبز مقناة
+areeka,عريكة,سعودي وخليجي,قمح+حليب,مكسرات,me:,"areeka, mashed brown bread dough with honey, ghee, dates and cream",206,
+masoub,معصوب,سعودي وخليجي,قمح+حليب,مكسرات+سمسم,rf:maesub,"masoub, mashed banana and bread dessert topped with cream, honey and nuts",74,
+aseeda,عصيدة,سعودي وخليجي,قمح+حليب,,rf:asidah,"aseeda, smooth round brown flour dough pudding with ghee in the middle",56,
+tharid,ثريد,سعودي وخليجي,قمح,,me:,"tharid, flatbread soaked in red meat and vegetable stew",,
+mutabbaq,مطبق,سعودي وخليجي,قمح+بيض,حليب,me:,"mutabbaq, square stuffed pan fried thin pastry with egg and meat",70,
+megalgel,مقلقل,سعودي وخليجي,,,me:,"megalgel, small cubes of fried lamb meat with onions, peppers and tomatoes",,
+markook,خبز رقاق,سعودي وخليجي,قمح,,me:,"markook, very thin large flat saj bread",,رقاق
+balaleet,بلاليط,سعودي وخليجي,قمح+حليب+بيض,,me:,"balaleet, sweet yellow vermicelli noodles topped with an omelette",112,
+madrouba,مضروبة,سعودي وخليجي,,قمح+حليب,me:,"madrouba, thick mashed yellow rice porridge with chicken",,
+mumawwash,مموش,سعودي وخليجي,,قشريات,me:,"mumawwash, rice with green lentils or mung beans topped with shrimp",,
+mutabbaq_samak,مطبق سمك,سعودي وخليجي,سمك,,me:,whole fried fish served over brown rice with onions,,
+fahsa,فحسة,يمني,,قمح+بيض,me:,"fahsa, bubbling shredded meat stew with fenugreek froth in a stone pot",,
+marag,مرق,يمني,,,me:,clear meat broth soup with lamb pieces,,
+lahoh,لحوح,يمني,قمح+حليب,بيض,me:,"lahoh, spongy pancake bread with small holes",274,
+malooga,ملوج,يمني,قمح,,me:,"malooga, large round Yemeni flatbread",,ملوح
+shafoot,شفوت,يمني,قمح+حليب,,me:,"shafoot, bread soaked in green yogurt with salad and pomegranate on top",,
+zhoug,سحاوق,يمني,,حليب,me:,"zhoug, green or red chili and herb hot sauce in a bowl",,سحوق|زحوق
+luqaimat,لقيمات,حلا عربي,قمح,حليب+سمسم,me:,"luqaimat, small round golden fried dough balls with syrup and sesame",,لقمة القاضي|لقيمة
+umm_ali,أم علي,حلا عربي,قمح+حليب+مكسرات,بيض,me:,"umm ali, baked bread pudding with milk, nuts and raisins",,
+muhalabiya,مهلبية,حلا عربي,حليب,مكسرات,me:,"muhalabiya, smooth white milk pudding in a cup topped with pistachio",,
+esh_saraya,عيش السرايا,حلا عربي,قمح+حليب,مكسرات,me:,"aish el saraya, bread pudding dessert with cream layer and pistachios",,عيش سرايا
+gers_ogaily,قرص عقيلي,حلا عربي,قمح+حليب+بيض+سمسم,,me:,"gers ogaily, saffron cardamom sponge cake with sesame seeds",136,قرص عقيل
+omani_halwa,حلوى عمانية,حلا عربي,,مكسرات+حليب+سمسم,me:,"omani halwa, dark sticky glossy jelly sweet with nuts",,حلوا عمانية|حلاوة عمانية
+kunafa,كنافة,حلا عربي,قمح+حليب,مكسرات,a101:Kunafa|rf:konafa,"kunafa, orange shredded pastry with cheese and pistachio",102,
+qatayef,قطايف,حلا عربي,قمح,حليب+مكسرات,a101:Qatayef|rf:ataif,"qatayef, folded half moon stuffed pancakes",,قطائف
+baklava,بقلاوة,حلا عربي,قمح+مكسرات,حليب,oi:Baklava,"baklava, layered filo pastry with nuts and syrup",,
+basbousa,بسبوسة,حلا عربي,قمح+حليب,مكسرات+بيض,rf:pasposa,"basbousa, golden semolina cake cut in squares with an almond on top",,
+maamoul,معمول,حلا عربي,قمح+حليب+سمسم,مكسرات,me:,"maamoul, molded date filled cookies dusted with powdered sugar",76,
+rice_pudding,رز بحليب,حلا عربي,حليب,مكسرات,a101:Rice with milk|in:kheer,"rice pudding, white creamy rice with milk and cinnamon",,أرز بحليب|رز بالحليب
+dates,تمر,حلا عربي,,مكسرات+سمسم,soda:*|rf:dates,"dates, brown date fruits",,تمور|رطب
+shawarma,شاورما,شامي ومصري,قمح,حليب+بيض+سمسم,a101:Shawarma|oi:Shawarma,"shawarma, meat wrap in flatbread with garlic sauce",,شاورمة
+falafel,فلافل,شامي ومصري,,قمح+سمسم,a101:Falafel|rf:taamia,"falafel, brown fried chickpea balls",,طعمية
+hummus,حمص,شامي ومصري,سمسم,,me:,"hummus, creamy chickpea dip with olive oil in a bowl",,
+mutabbal,متبل,شامي ومصري,سمسم,حليب,me:,"mutabbal, smoky mashed eggplant dip with olive oil and pomegranate",,بابا غنوج
+ful,فول,شامي ومصري,,سمسم,a101:Fava Beans|rf:fool,"ful medames, stewed brown fava beans in a bowl",,
+kibbeh,كبة,شامي ومصري,قمح,مكسرات,a101:Kibbeh,"kibbeh, football shaped fried bulgur and meat croquettes",,
+tabbouleh,تبولة,شامي ومصري,قمح,,oi:Tabbouleh,"tabbouleh, finely chopped parsley salad with bulgur and tomato",,
+fattoush,فتوش,شامي ومصري,قمح,,me:,"fattoush, salad with toasted pieces of pita bread and sumac",,
+manakish,مناقيش وفطاير,شامي ومصري,قمح,حليب+سمسم,a101:pastries,"manakish, flatbread pies topped with zaatar, cheese or spinach",,مناقيش|فطاير|فطائر|معجنات
+mansaf,منسف,شامي ومصري,حليب,قمح+مكسرات,a101:Mansaf,"mansaf, lamb on rice and flatbread with yogurt sauce and almonds",,
+maqluba,مقلوبة,شامي ومصري,,مكسرات,me:,"maqluba, upside down rice cake with eggplant, cauliflower and meat",,
+musakhan,مسخن,شامي ومصري,قمح,مكسرات,a101:muskhan,"musakhan, roasted chicken with sumac onions on flatbread",,
+mahashi,محاشي وورق عنب,شامي ومصري,,حليب,a101:Mahashi|oi:Dolma|oi:Sarma,"stuffed grape leaves and stuffed zucchini, dolma",,محاشي|محشي|ورق عنب|دوالي
+koshari,كشري,شامي ومصري,قمح,,a101:koshari|rf:koshary,"koshari, rice, pasta and lentils with tomato sauce and fried onions",,
+mujaddara,مجدرة,شامي ومصري,,قمح,a101:mojadra,"mujaddara, lentils and rice topped with fried onions",,
+shishbarak,شيشبرك,شامي ومصري,قمح+حليب,مكسرات,a101:Shishabark,"shishbarak, small meat dumplings in white yogurt sauce",,ششبرك
+shakshuka,شكشوكة,شامي ومصري,بيض,حليب,me:,"shakshuka, eggs cooked in tomato sauce in a pan",,
+mulukhiyah,ملوخية,شامي ومصري,,,rf:mulukhiyah|rf:Molokhya,"mulukhiyah, dark green leafy jute mallow stew in a bowl",,
+bechamel,مكرونة بالبشاميل,شامي ومصري,قمح+حليب,بيض,rf:makaruna-bechamel|rf:Bechamel,"baked pasta with bechamel, layers of macaroni, minced meat and white sauce",,مكرونة بشاميل|معكرونة بالبشاميل|بشاميل
+grill,كباب ومشاوي,شامي ومصري,,قمح+حليب,a101:kebab|in:kebab|oi:Shish taouk,"grilled meat kebab skewers, mixed grill",,كباب|مشاوي|كفتة|شيش طاووق|أوصال
+samosa,سمبوسة,شامي ومصري,قمح,حليب+سمسم,a101:samosas|in:samosa|rf:sambusa,"samosa, triangular fried stuffed pastry",,سنبوسة|سمبوسك
+biryani,برياني,هندي وباكستاني,,حليب+مكسرات,in:biryani,"biryani, layered spiced rice with chicken or meat and boiled egg",,برياني
+curry,إيدام هندي (كاري وقورما وبتر تشكن),هندي وباكستاني,,حليب+مكسرات,in:chicken_curry|in:mutton_curry|oi:Butter chicken,"Indian curry, chicken or meat in thick orange gravy, butter chicken, korma",,كاري|قورما|إيدام هندي|بتر تشكن|بتر تشيكن
+chicken_65,تشكن 65,هندي وباكستاني,,قمح+حليب+بيض+مكسرات,me:,"chicken 65, small red spicy deep fried chicken pieces with curry leaves",,تشيكن 65
+tandoori,تندوري وتكا,هندي وباكستاني,حليب,,oi:Tandoori chicken|oi:Chicken tikka,"tandoori chicken, red grilled chicken tikka with lemon and onion",,تندوري|تكا|تكة
+dal,عدس دال,هندي وباكستاني,,حليب,in:dal_makhani,"dal, Indian lentil curry in a bowl",,دال
+paneer,بانير,هندي وباكستاني,حليب,مكسرات,in:palak_paneer|in:shahi_paneer|in:kadai_paneer,"paneer curry, cheese cubes in gravy or spinach",,بنير
+chole,حمص هندي,هندي وباكستاني,,حليب,in:chole,"chole, Indian chickpea curry",,شولي
+naan,خبز نان,هندي وباكستاني,قمح,حليب+بيض,in:butter_naan,naan bread with butter,,نان
+chapati,شباتي,هندي وباكستاني,قمح,,in:chapati,"chapati, thin round roti flatbread",,تشباتي
+paratha,براتا,هندي وباكستاني,قمح,حليب,oi:Paratha,"paratha, flaky layered flatbread",,براته|باراتا
+dosa,دوسا,هندي وباكستاني,,حليب,in:masala_dosa,"dosa, thin crispy rolled crepe with chutney and sambar",,دوسة
+pakora,بكورة,هندي وباكستاني,,قمح,in:pakode,"pakora, fried vegetable fritters",,باكورا|بكورا
+gulab_jamun,جلاب جامون,هندي وباكستاني,حليب+قمح,مكسرات,in:gulab_jamun,"gulab jamun, brown milk balls in syrup",,قلاب جامون|غلاب جامون
+jalebi,جلابي,هندي وباكستاني,قمح,حليب,in:jalebi,"jalebi, orange spiral fried sweet in syrup",,جليبي
+fried_rice,رز مقلي (صيني وناسي قورينق),صيني وآسيوي,صويا,بيض+قشريات+سمسم+مكسرات,in:fried_rice,Chinese fried rice with egg and vegetables,,رز مقلي|أرز مقلي|ناسي قورينق
+noodles,نودلز,صيني وآسيوي,قمح+صويا,بيض+قشريات+سمسم,oi:Chow mein|oi:Lo mein|oi:Mie goreng,"stir fried noodles, chow mein",,نودلس|اندومي
+satay,ساتيه,صيني وآسيوي,مكسرات,صويا,oi:Satay,"satay, thin grilled meat skewers with peanut sauce",,ساتاي
+rendang,رندانق,صيني وآسيوي,,مكسرات,me:,"beef rendang, dark dry coconut beef curry",,رندانج
+dumplings,ديم سم ودمبلنق,صيني وآسيوي,قمح,صويا+قشريات+سمسم,oi:Dim sum|oi:Jiaozi,"dumplings, steamed dim sum or fried gyoza",,ديم سم|دمبلنق|دمبلنج
+chinese_chicken,دجاج صيني بالصوص,صيني وآسيوي,صويا,قمح+بيض+سمسم+مكسرات,oi:Kung pao chicken|oi:Sweet and sour chicken,"Chinese chicken in glossy sauce with peppers, kung pao or sweet and sour chicken",,دجاج صيني
+spring_rolls,سبرنق رول,صيني وآسيوي,قمح,صويا+قشريات,oi:Spring roll,"spring rolls, crispy fried rolls",,سبرينغ رول|سبرنج رول
+sushi,سوشي,صيني وآسيوي,سمك,قشريات+صويا+سمسم+قمح,oi:Sushi,sushi rolls and nigiri,,
+ramen,رامن,صيني وآسيوي,قمح+صويا,بيض+سمسم,oi:Ramen,ramen noodle soup with egg,,رامين
+burger,برجر,وجبات عامة,قمح,حليب+بيض+سمسم,oi:Hamburger,hamburger in a bun,,برقر|برغر|همبرجر|همبرغر
+pizza,بيتزا,وجبات عامة,قمح+حليب,,oi:Pizza,pizza,,بتزا
+fries,بطاطس مقلي,وجبات عامة,,قمح,oi:French fries,french fries,,بطاطس|فرايز|بطاطا مقلية
+fried_chicken,دجاج مقلي بروستد,وجبات عامة,قمح,حليب+بيض,oi:Fried chicken,crispy fried chicken pieces and wings,,دجاج مقلي|بروست|بروستد
+grilled_chicken,دجاج مشوي,وجبات عامة,,,oi:Barbecue chicken|oi:Rotisserie,grilled or rotisserie whole chicken,,دجاج شواية|دجاج على الفحم
+fried_fish,سمك مقلي,وجبات عامة,سمك,قمح+بيض,oi:Fried fish,fried fish fillet with chips,,
+steak,ستيك,وجبات عامة,,حليب,oi:Steak,grilled beef steak,,
+pasta,مكرونة,وجبات عامة,قمح,حليب+بيض,oi:Pasta,pasta with sauce,,معكرونة|باستا
+lasagna,لازانيا,وجبات عامة,قمح+حليب,بيض,oi:Lasagne,lasagna,,
+sandwich,ساندويتش,وجبات عامة,قمح,حليب+بيض+سمسم,oi:Sandwich,sandwich with bread slices,,ساندوتش|سندويتش|سندوتش
+salad,سلطة,وجبات عامة,,حليب+مكسرات,oi:Salad,fresh green salad with vegetables,,
+soup,شوربة,وجبات عامة,,قمح+حليب,oi:Soup,bowl of soup,,شربة
+white_rice,رز أبيض,وجبات عامة,,,in:white_rice|oi:White rice,plain white rice,,أرز أبيض
+omelette,بيض وأومليت,وجبات عامة,بيض,حليب,oi:Fried egg,omelette or fried eggs,,بيض|أومليت
+bread,خبز,وجبات عامة,قمح,حليب+سمسم,oi:Bread|oi:Pita,loaf of bread or bread rolls,,
+fruit,فواكه,وجبات عامة,,,oi:Fruit salad|oi:Fruit,"fresh fruits, fruit salad",,فاكهة
+cake,كيك,حلا عام,قمح+حليب+بيض,مكسرات,oi:Cake,slice of layer cake with frosting,,كيكة
+cheesecake,تشيز كيك,حلا عام,حليب+قمح+بيض,مكسرات,oi:Cheesecake,cheesecake,,تشيزكيك
+donuts,دونات,حلا عام,قمح,حليب+بيض+مكسرات,oi:Doughnut,donuts,,دونت
+pancakes,بان كيك ووافل,حلا عام,قمح+حليب+بيض,,oi:Pancake,pancakes or waffles with syrup,,بان كيك|بانكيك|وافل
+cookies,كوكيز,حلا عام,قمح,حليب+بيض+مكسرات,oi:Cookie,cookies,,بسكويت
+croissant,كرواسون,حلا عام,قمح+حليب,بيض+مكسرات,oi:Croissant,croissant,,كرواسان
+ice_cream,آيس كريم,حلا عام,حليب,بيض+مكسرات,oi:Ice cream,ice cream,,ايسكريم|بوظة
+chocolate,شوكولاتة,حلا عام,,حليب+مكسرات+صويا,oi:Chocolate,chocolate bars and pieces,,شوكلاتة|شوكولا
+arabic_coffee,قهوة سعودية,مشروبات,,,me:,"Arabic coffee, light golden coffee in small handleless cups with a dallah pot",,قهوة|قهوة عربية
+black_coffee,قهوة سوداء (تركية واسبريسو),مشروبات,,,oi:Turkish coffee|oi:Espresso|oi:Americano|oi:Caffè americano,cup of black coffee or espresso,,قهوة تركية|قهوة سودا|قهوة سوداء|اسبريسو
+milk_coffee,لاتيه وكابتشينو,مشروبات,حليب,صويا+مكسرات,oi:Latte|oi:Cappuccino|oi:Flat white,latte or cappuccino with milk foam,,لاتيه|كابتشينو
+iced_coffee,قهوة باردة,مشروبات,,حليب,oi:Iced coffee|oi:Frappé coffee,iced coffee in a glass with ice,,ايس كوفي|ايس لاتيه
+tea,شاي,مشروبات,,,oi:Earl grey tea|oi:Green tea,cup of red black tea,,شاهي
+karak,شاي كرك وحليب,مشروبات,حليب,,in:chai|oi:Masala chai|oi:Teh tarik,"milk tea, karak chai",,كرك|شاي كرك|شاي حليب|شاهي حليب
+hibiscus,كركديه,مشروبات,,,me:,dark red hibiscus drink in a glass,,
+orange_juice,عصير برتقال,مشروبات,,,oi:Orange juice,glass of orange juice,,
+lemonade,ليمون وموهيتو,مشروبات,,,oi:Lemonade|oi:Limeade|oi:Mojito,"lemonade with mint and ice, mojito",,موهيتو|عصير ليمون|ليمون بالنعناع|ليمونادة
+smoothie,عصير كوكتيل وسموذي,مشروبات,,حليب+مكسرات,oi:Smoothie|oi:Strawberry juice,fruit smoothie or cocktail juice in a glass,,سموذي|كوكتيل
+milkshake,ميلك شيك,مشروبات,حليب,مكسرات,oi:Milkshake,milkshake with whipped cream,,ملك شيك
+laban,لبن ولاسي,مشروبات,حليب,,in:lassi,"white yogurt drink in a glass, lassi",,لبن|لاسي
+soft_drink,مشروب غازي,مشروبات,,,oi:Cola|oi:Coca-cola,can or bottle of cola soda,,بيبسي|كولا|مشروبات غازية
+water,موية,مشروبات,,,me:,a glass or bottle of clear drinking water,,ماء|مويه
+not_food,مو أكل,مو أكل,,,oi:Car|oi:Dog|oi:Cat|oi:Clothing|oi:Mobile phone|oi:Furniture|oi:Toy|oi:Book|oi:Shoe|oi:Building|oi:Tree|oi:Laptop,,,
