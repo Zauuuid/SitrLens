@@ -9,7 +9,7 @@
 Food recognition for the food people actually eat in Saudi Arabia:<br>
 Saudi, Gulf, Yemeni, Levantine, Jordanian, Indian, Asian, sweets and drinks.
 
-[**Quick start**](#quick-start) · [Foods](#what-it-knows) · [Accuracy](#accuracy) · [Thanks](#thanks) · [العربية](#العربية)
+[**Quick start**](#quick-start) · [Make it yours](#make-it-yours) · [Foods](#what-it-knows) · [Accuracy](#accuracy) · [Thanks](#thanks) · [العربية](#العربية)
 
 ![Code license](https://img.shields.io/badge/license-Apache--2.0-0f5c46)
 ![Python](https://img.shields.io/badge/python-3.11-163a30)
@@ -78,6 +78,19 @@ The two Roboflow sets need a free account: download them as **COCO JSON** and pu
 
 **Add a dish:** add one line to `lists/foods.csv`, put 30 or more photos in `data/images/<key>/`, train again.
 </details>
+
+## Make it yours
+
+Press **Use this template** at the top of the GitHub page (or download the ZIP). You get a clean copy for your own project, then add your work on top:
+
+| Your files | Where |
+|---|---|
+| Your food photos | `data/images/<key>/` (ignored by git, so they stay on your machine) |
+| Your dishes | one line each in `lists/foods.csv` |
+| Your trained model | `python code/train.py` writes `models/v2`, `v1` stays as it is |
+| Your app or server | call the local API, or import from `code/` |
+
+Apache-2.0: free to use and change, commercial use included. Keep the license and the credits.
 
 ## What it knows
 
