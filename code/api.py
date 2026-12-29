@@ -1,5 +1,5 @@
-"""خدمة الموديل: تعطي معلومات بس، والقرار عند اللي يسألها. ما تحفظ صورة، وما تكتب نص أحد في اللوق.
-التشغيل:  python -m uvicorn api:app --app-dir code --host 127.0.0.1 --port 8077"""
+"""Model service: it only returns information, the caller decides. It stores no photo and logs no text.
+Run:  python -m uvicorn api:app --app-dir code --host 127.0.0.1 --port 8077"""
 import json, os, secrets, threading
 from contextlib import asynccontextmanager
 
@@ -14,15 +14,15 @@ from starlette.formparsers import MultiPartParser
 KEY = os.environ.get("LENS_API_KEY", "")
 VERSION = running_model()
 MAX_PHOTO, MAX_TOTAL = 5 << 20, 8 << 20
-MAX_BODY = MAX_TOTAL + (1 << 20)  # الصور مع النص وترويسات الأجزاء
-MAX_PIXELS = 64_000_000  # صور الآيفون 48 ميجابكسل
-MultiPartParser.spool_max_size = MAX_BODY  # الصور تبقى في الذاكرة، ما تنكتب على القرص
+MAX_BODY = MAX_TOTAL + (1 << 20)  # photos plus text and multipart headers
+MAX_PIXELS = 64_000_000  # iPhone photos are 48 megapixels
+MultiPartParser.spool_max_size = MAX_BODY  # photos stay in memory, never written to disk
 
 M, lock = {}, threading.Lock()
 
 
 class Guard:
-    """المفتاح والحجم ينفحصون قبل ما نقرأ الطلب."""
+    """Check the key and the size before reading the request."""
 
     def __init__(self, app):
         self.app = app
@@ -38,7 +38,7 @@ class Guard:
             return await JSONResponse({"detail": "too large"}, 413)(scope, receive, send)
         seen = 0
 
-        async def limited():  # طلب بدون content-length ينقطع هنا
+        async def limited():  # a request without content-length is cut off here
             nonlocal seen
             message = await receive()
             seen += len(message.get("body", b""))
@@ -52,18 +52,18 @@ class Guard:
 @asynccontextmanager
 async def lifespan(app):
     if not KEY:
-        raise RuntimeError("متغير البيئة LENS_API_KEY ناقص")
+        raise RuntimeError("LENS_API_KEY environment variable is missing")
     M["table"] = foods()
     limits = MODELS / VERSION / "limits.json"
     if not limits.exists():
-        raise RuntimeError(f"ناقص {limits}: شغل code/limits.py {VERSION}")
+        raise RuntimeError(f"missing {limits}: run code/limits.py {VERSION}")
     M["limits"] = json.loads(limits.read_text(encoding="utf-8"))
     with np.load(MODELS / VERSION / "model.npz") as z:
         M["model"] = {k: z[k] for k in z.files}
     M["eye"] = Eye(str(M["model"]["eye"]))
     M["checker"] = Checker()
     for model in (M["eye"], M["checker"]):
-        model.look([Image.new("RGB", (224, 224))])  # أول مرة بطيئة، نسويها قبل أول طلب
+        model.look([Image.new("RGB", (224, 224))])  # the first run is slow, do it before the first request
     yield
 
 
@@ -78,9 +78,9 @@ def read_photo(upload):
         with Image.open(upload.file, formats=["JPEG"]) as im:
             if im.width * im.height > MAX_PIXELS:
                 raise ValueError("too many pixels")
-            im.draft("RGB", (672, 672))  # الصور الكبيرة تنفك مصغرة: الموديلين يشوفون 224 بس، والنتيجة نفسها
+            im.draft("RGB", (672, 672))  # decode large photos downscaled: both models only see 224 px
             return ImageOps.exif_transpose(im).convert("RGB")
-    except Exception:  # أي صورة ما تنقرأ = 422، والخدمة تكمل
+    except Exception:  # an unreadable photo is a 422, the service keeps going
         raise HTTPException(422, "bad photo")
 
 
@@ -91,7 +91,7 @@ def health():
 
 @app.post("/v1/look")
 def look(photos: list[UploadFile] = File(...), title: str = Form(""), description: str = Form("")):
-    # description في العقد، وما يستخدمها الموديل
+    # description is part of the contract, the model does not use it
     if len(photos) > 5:
         raise HTTPException(422, "1 to 5 photos")
     if sum(p.size for p in photos) > MAX_TOTAL:
@@ -115,7 +115,7 @@ def look(photos: list[UploadFile] = File(...), title: str = Form(""), descriptio
         if top:
             c, m = warnings_for([t["key"] for n, t in enumerate(top) if n == 0 or t["p"] >= 0.1], table)
             contains += c if sure else []
-            maybe += m if sure else c + m  # لو مو واثق، «فيه» تصير «ممكن فيه»
+            maybe += m if sure else c + m  # when unsure, "contains" becomes "may contain"
         unsafe = verdict(nsfw, limits["unsafe_review"], limits["unsafe_reject"])
         seen.append({"food": food, "food_score": round(float(score), 3), "unsafe": unsafe, "sure": sure, "top": top})
     for key in keys:
@@ -124,7 +124,7 @@ def look(photos: list[UploadFile] = File(...), title: str = Form(""), descriptio
     return {
         "model": VERSION,
         "photos": seen,
-        "text": {"kind": kind, "keys": keys, "groups": [table[k]["group"] for k in keys]},  # العائلة، عشان تقارنها بالصورة
+        "text": {"kind": kind, "keys": keys, "groups": [table[k]["group"] for k in keys]},  # food family, to compare with the photo
         "allergens": {
             "contains": [a for a in ALLERGENS if a in contains],
             "may_contain": [a for a in ALLERGENS if a in maybe and a not in contains],

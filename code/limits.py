@@ -1,4 +1,4 @@
-"""يحسب حدود «محتار» و«فاضح» من صور الاختبار، ويكتب models/<نسخة>/limits.json
+"""Computes the "unsure" and "explicit" limits from the test photos and writes models/<version>/limits.json
     python code/limits.py v2"""
 import csv, json, random, sys
 
@@ -6,9 +6,9 @@ import numpy as np
 
 from common import IMAGES, MODELS, NOT_FOOD, Checker, food_score, open_image, running_model, verdict
 
-MAX_UNSURE, MAX_LOST = 0.02, 0.005  # من صور الأكل: «محتار» أقل من 2%، و«مو أكل» أقل من 0.5%
-LOW_CAP, HIGH_CAP = 0.5, 0.9  # فوقها ما ينمسك «مو أكل» زيادة (قسناه)، بس ينظلم أكل أكثر
-REVIEW, REJECT = 0.5, 0.95  # نبدأ منها للفاضح، ونرفعها بس لو الإنذار الغلط زاد
+MAX_UNSURE, MAX_LOST = 0.02, 0.005  # of food photos: "unsure" under 2%, "not food" under 0.5%
+LOW_CAP, HIGH_CAP = 0.5, 0.9  # above these no more non-food is caught, only more food is rejected (measured)
+REVIEW, REJECT = 0.5, 0.95  # starting points for explicit photos, raised only if false alarms grow
 MAX_REVIEW = 0.01
 
 
@@ -18,7 +18,7 @@ def test_photos(version):
 
 
 def food_limits(version, names):
-    """أعلى حدين ما يتعدون النسبتين ولا السقف."""
+    """The highest two limits that stay within both ratios and the caps."""
     with np.load(MODELS / version / "model.npz") as z:
         model = {k: z[k] for k in z.files}
     with np.load(IMAGES.parent / f"numbers_{str(model['eye']).split('/')[-1]}.npz") as z:
@@ -36,8 +36,8 @@ def food_limits(version, names):
 
 
 def unsafe_limits():
-    """صور أكل و«مو أكل» بس: ما ننزل صور فاضحة. يقيس الإنذار الغلط، مو كم يصيد.
-    موديل الفحص ما تدرب على صورنا، فكلها تنفع اختبار."""
+    """Food and non-food photos only: we download no explicit photos. Measures false alarms, not the catch rate.
+    The checker was not trained on our photos, so all of them are fair test data."""
     random.seed(0)
     photos = sorted(f"{q.parent.name}/{q.name}" for q in IMAGES.glob("*/*") if q.suffix.lower() in (".jpg", ".jpeg", ".png"))
     food = [n for n in photos if not n.startswith(NOT_FOOD + "/")]
@@ -46,7 +46,7 @@ def unsafe_limits():
     p = np.concatenate([
         checker.look([open_image(IMAGES / n) for n in sample[i : i + 32]]) for i in range(0, len(sample), 32)
     ])
-    review, reject = REVIEW, max(REJECT, float(p.max()) + 0.001)  # الرفض الغلط لازم صفر
+    review, reject = REVIEW, max(REJECT, float(p.max()) + 0.001)  # wrong rejections must be zero
     if np.mean(p >= review) >= MAX_REVIEW:
         review = float(np.quantile(p, 1 - MAX_REVIEW)) + 0.001
     not_food = sum(n.startswith(NOT_FOOD + "/") for n in sample)

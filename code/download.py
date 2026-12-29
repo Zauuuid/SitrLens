@@ -1,5 +1,5 @@
-"""يحمّل الصور من كل المصادر ويرتبها: data/images/<الأكلة>/<المصدر>__<رقم>.jpg
-لو وقف في النص، شغله مرة ثانية ويكمل من مكانه."""
+"""Downloads the photos from every source and sorts them: data/images/<food>/<source>__<id>.jpg
+If it stops half way, run it again and it continues."""
 import csv, hashlib, io, json, shutil, sys, unicodedata, zipfile
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -11,13 +11,13 @@ from PIL import Image
 from common import IMAGES, LISTS, ROOT, foods
 
 RAW = ROOT / "data" / "raw"
-PER_FOOD = 250  # يكفي لكل أكلة، وأكثر من كذا يخلي البرجر يطغى على السليق
+PER_FOOD = 250  # enough per food; more lets burgers drown out saleeg
 SIZE = 448
 KAGGLE = "https://www.kaggle.com/api/v1/datasets/download/"
 Image.MAX_IMAGE_PIXELS = 80_000_000
 
 table = foods()
-wanted = defaultdict(list)  # (المصدر، اسم الصنف عندهم) -> الأكلة عندنا
+wanted = defaultdict(list)  # (source, their label) -> our food
 for key, row in table.items():
     for source, label in row["sources"]:
         wanted[source, label].append(key)
@@ -34,7 +34,7 @@ def decode(data):
         with Image.open(io.BytesIO(data)) as im:
             im = im.convert("RGB")
     except Exception:
-        return None  # ملف خربان، نتجاوزه
+        return None  # broken file, skip it
     if min(im.size) < 100:
         return None
     im.thumbnail((SIZE, SIZE))
@@ -68,7 +68,7 @@ def kaggle(source, dataset, folder_of):
             with open(part, "wb") as f:
                 shutil.copyfileobj(r.raw, f, 1 << 20)
         if part.stat().st_size != size:
-            raise OSError("التحميل انقطع")
+            raise OSError("download was cut off")
         part.rename(archive)
     with zipfile.ZipFile(archive) as z:
         for info in z.infolist():
@@ -97,12 +97,12 @@ def saudi():
     repo = "ssalahmari/Saudi_Traditional_Food"
 
     def one(path):
-        parts = unicodedata.normalize("NFC", path).split("/")  # بعض أسمائهم مكتوبة بهمزة مفصولة
+        parts = unicodedata.normalize("NFC", path).split("/")  # some of their names use a decomposed hamza
         names = wanted.get(("sa", parts[-2].strip()), []) if len(parts) == 3 else []
         for key in names:
             if count[key] >= PER_FOOD or place(key, "sa", path).exists():
                 continue
-            # تحميل مباشر: عندهم مجلد اسمه ينتهي بمسافة، وويندوز ما يقبله
+            # direct download: one of their folders ends with a space, which Windows rejects
             got = session.get(f"https://huggingface.co/datasets/{repo}/resolve/main/{quote(path)}", timeout=60)
             got.raise_for_status()
             save(key, "sa", path, got.content)
@@ -122,7 +122,7 @@ def dates():
 
 
 def parquet(source, repo, splits):
-    """ملفات جاهزة من Hugging Face، الصورة واسمها في نفس السطر."""
+    """Ready files from Hugging Face, photo and label on the same row."""
     import pyarrow.parquet as pq
 
     urls = session.get(f"https://datasets-server.huggingface.co/parquet?dataset={repo}", timeout=60).json()
@@ -160,12 +160,12 @@ def openimages():
 
 
 def roboflow():
-    """داتا سعودية ومصرية. موقعهم يطلب تسجيل دخول، فلازم تحمل الملف بيدك بصيغة COCO JSON (الشرح في README)."""
+    """Saudi and Egyptian data. Roboflow needs a login, so download it yourself as COCO JSON into data/raw."""
     from pathlib import Path
 
     files = [f for d in (RAW, Path.home() / "Downloads") for f in d.glob("*.coco*.zip")]
     if not files:
-        print("  ما لقيت ملفات Roboflow، نتجاوزها")
+        print("  no Roboflow files found, skipping")
     for file in files:
         with zipfile.ZipFile(file) as z:
             for note in (n for n in z.namelist() if n.endswith("_annotations.coco.json")):
@@ -176,7 +176,7 @@ def roboflow():
                     inside[a["image_id"]].add(names[a["category_id"]])
                 for image in info["images"]:
                     labels = inside[image["id"]]
-                    if len(labels) != 1:  # صحنين مختلفين في صورة وحدة، ما تفيدنا
+                    if len(labels) != 1:  # two different dishes in one photo, not useful
                         continue
                     for key in wanted.get(("rf", labels.pop()), []):
                         path = place(key, "rf", image["file_name"])
@@ -199,17 +199,17 @@ SOURCES = {
 if __name__ == "__main__":
     failed = []
     for name in sys.argv[1:] or SOURCES:
-        print(f"المصدر {name} ...", flush=True)
+        print(f"source {name} ...", flush=True)
         try:
             SOURCES[name]()
         except Exception as e:
             failed.append(name)
-            print(f"  وقف: {type(e).__name__}: {e}")
-        print(f"  المجموع الآن {sum(count.values())} صورة", flush=True)
-    print("\nأكلات صورها قليلة، صوّرها أنت وحطها في مجلدها:")
+            print(f"  stopped: {type(e).__name__}: {e}")
+        print(f"  total so far: {sum(count.values())} photos", flush=True)
+    print("\nFoods with few photos, add your own to their folder:")
     for key, row in table.items():
         if count[key] < 60:
             print(f"  {row['name']}: {count[key]}   ->  data/images/{key}/")
             (IMAGES / key).mkdir(parents=True, exist_ok=True)
     if failed:
-        raise SystemExit(f"مصادر ما كملت: {failed}. شغل السكربت مرة ثانية.")
+        raise SystemExit(f"unfinished sources: {failed}. Run the script again.")

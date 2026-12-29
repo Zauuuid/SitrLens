@@ -1,4 +1,4 @@
-"""أشياء مشتركة: جدول الأكلات، وتحويل الصورة إلى أرقام."""
+"""Shared code: the food table, and turning photos into numbers."""
 import csv, itertools, os, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ROOT = Path(__file__).resolve().parent.parent  # مجلد المشروع
+ROOT = Path(__file__).resolve().parent.parent  # project folder
 LISTS = ROOT / "lists"
 IMAGES = ROOT / "data" / "images"
 MODELS = ROOT / "models"
@@ -25,13 +25,13 @@ def foods():
             r[col] = [a for a in r[col].split("+") if a]
             bad = set(r[col]) - set(ALLERGENS)
             if bad:
-                raise SystemExit(f"lists/foods.csv: حساسية غير معروفة في {r['key']}: {bad}")
+                raise SystemExit(f"lists/foods.csv: unknown allergen in {r['key']}: {bad}")
         r["sources"] = [tuple(s.split(":", 1)) for s in r["sources"].split("|")]
     return rows
 
 
 class Eye:
-    """العين: موديل جاهز من Google يحول الصورة إلى أرقام. ما ندربه."""
+    """The eye: a ready Google model that turns a photo into numbers. We do not train it."""
 
     def __init__(self, name):
         import torch
@@ -53,15 +53,15 @@ class Eye:
         return self.torch.nn.functional.normalize(out, dim=-1).cpu().numpy()
 
     def look_files(self, paths):
-        """المعالج يجهز الصور (4 عمال)، وكرت الشاشة يقرأها وما يوقف ينتظر.
-        قسناها: بدون العمال الكرت يشتغل 14%، ومعهم 94%. وأكثر من 4 صار أبطأ."""
+        """Workers prepare the photos (4 of them) so the GPU never waits.
+        Measured: without workers the GPU runs at 14%, with them 94%. More than 4 was slower."""
 
         def prepare(part):
             return self.processor(images=[open_image(p) for p in part], return_tensors="pt")["pixel_values"]
 
         parts = [paths[i : i + 64] for i in range(0, len(paths), 64)]
         with ThreadPoolExecutor(4) as pool:
-            for i in range(0, len(parts), 32):  # 32 دفعة كل مرة، عشان الرام ما يمتلي
+            for i in range(0, len(parts), 32):  # 32 batches at a time, so RAM does not fill up
                 for pixels in pool.map(prepare, parts[i : i + 32]):
                     yield self.see(pixels)
 
@@ -74,11 +74,11 @@ class Eye:
         return self.torch.nn.functional.normalize(out, dim=-1).cpu().numpy()
 
 
-CHECKER = "Falconsai/nsfw_image_detection"  # رخصته Apache-2.0
+CHECKER = "Falconsai/nsfw_image_detection"  # Apache-2.0 license
 
 
 class Checker:
-    """يصيد الصور الفاضحة، لأن موديل الأكل ما يعرفها."""
+    """Catches explicit photos, because the food model does not know them."""
 
     def __init__(self):
         import torch
@@ -90,10 +90,10 @@ class Checker:
         self.processor = AutoImageProcessor.from_pretrained(CHECKER)
         model = AutoModelForImageClassification.from_pretrained(CHECKER, dtype=self.dtype)
         self.model = model.to(self.device).eval()
-        self.bad = int(self.model.config.label2id["nsfw"])  # في ملف الموديل مكتوب نص
+        self.bad = int(self.model.config.label2id["nsfw"])  # stored as a string in the model config
 
     def look(self, images):
-        """لكل صورة: احتمال إنها فاضحة."""
+        """For each photo: the probability that it is explicit."""
         pixels = self.processor(images=images, return_tensors="pt")["pixel_values"].to(self.device, self.dtype)
         with self.torch.no_grad():
             logits = self.model(pixel_values=pixels).logits.float()
@@ -101,12 +101,12 @@ class Checker:
 
 
 def verdict(score, low, high):
-    """no تحت الحد الأول، وyes من الحد الثاني وفوق، وبينهم unsure."""
+    """"no" below the first limit, "yes" from the second one, "unsure" in between."""
     return "no" if score < low else "yes" if score >= high else "unsure"
 
 
 def running_model():
-    """النسخة اللي تشتغل: متغير LENS_MODEL، أو آخر نسخة في models."""
+    """The version to run: the LENS_MODEL variable, or the newest in models."""
     versions = [int(d.name[1:]) for d in MODELS.glob("v*") if d.name[1:].isdigit()]
     return os.environ.get("LENS_MODEL") or f"v{max(versions, default=1)}"
 
@@ -127,19 +127,19 @@ def is_food(x, model):
 
 
 def food_score(x, model):
-    """نفس معادلة is_food، بس رقم من 0 إلى 1."""
+    """Same equation as is_food, as a number from 0 to 1."""
     return 1 / (1 + np.exp(-(x @ model["food_coef"] + model["food_intercept"])))
 
 
-# كلمات ما تحدد أكلة
+# words that do not name a dish
 VAGUE = {"اكل", "طعام", "وجبه", "وجبات", "غدا", "غداء", "عشا", "عشاء", "فطور", "سحور", "طبخ", "طبخه",
          "نعمه", "باقي", "بقايا", "زياده", "متنوع", "مشكل"}
 
 
 def _words(text):
-    """توحيد الكتابة: بدون تشكيل، والألف والتاء المربوطة والياء شكل واحد."""
+    """Normalise Arabic spelling: no diacritics, one form for alef, ta marbuta and ya."""
     text = re.sub("[\u0640\u064b-\u065f\u0670]", "", text).translate(str.maketrans("أإآةى٠١٢٣٤٥٦٧٨٩", "اااهي0123456789"))
-    return re.findall(r"[^\W_]+", text)  # الأرقام تبقى، وإلا «تشيكن» لحالها تصير «تشيكن 65»
+    return re.findall(r"[^\W_]+", text)  # keep digits, or "chicken 65" becomes plain "chicken"
 
 
 def _bare(word):
@@ -147,12 +147,12 @@ def _bare(word):
 
 
 def _forms(word):
-    """الكلمة، ونسخها بدون «و» و«ال» في أولها."""
+    """The word, and the word without its leading "and" / "the" prefixes."""
     return {word} | {word[len(p):] for p in ("وال", "بال", "ال", "و") if word.startswith(p) and len(word) - len(p) >= 2}
 
 
 def read_title(text, table):
-    """(known | vague | other، مفاتيح الأكلات المكتوبة بالترتيب)."""
+    """(known | vague | other, keys of the foods written, in order)."""
     names = {
         tuple(map(_bare, _words(name))): key
         for key, row in table.items() if key != NOT_FOOD
@@ -160,7 +160,7 @@ def read_title(text, table):
     }
     words, keys, i = _words(text), [], 0
     while i < len(words):
-        for size in range(min(4, len(words) - i), 0, -1):  # الأطول أول: «تشيز كيك» قبل «كيك»
+        for size in range(min(4, len(words) - i), 0, -1):  # longest first: "cheese cake" before "cake"
             tries = itertools.product(*(_forms(w) for w in words[i : i + size]))
             key = next((names[t] for t in tries if t in names), None)
             if key:
@@ -175,7 +175,7 @@ def read_title(text, table):
 
 
 def warnings_for(candidates, table):
-    """نجمع حساسية كل الأطباق المحتملة، لأن الغلط هنا يضر."""
+    """Collect the allergens of every likely dish, because a miss here hurts."""
     first = table[candidates[0]]
     contains = list(first["contains"])
     maybe = list(first["may_contain"])
